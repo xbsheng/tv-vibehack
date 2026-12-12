@@ -5,15 +5,17 @@ and the stock launcher, because the file an owner downloads is the only place th
 want `TV_HOST` and the list path, and `tools/restore.sh` wants the same list back. Every folder in
 `examples/` that ships a list names one of `tools/disable.sh`, `tools/disable.ps1`, `tools/restore.sh`,
 `tools/restore.ps1` or `tools/check.py` in the comment block above its first package line, or points
-at a README that does (four of them say "the commands in README.md here" because the firmware refuses
-`pm disable-user` and the batch is their own).
+at a README that does - the headers that say "the commands in README.md here" are the sets whose
+firmware refuses `pm disable-user` and whose batch is their own (the Nokia Streaming Box 8000 and the
+TiVo Stream 4K today).
 
-The walk reads every list a folder ships (`*/debloat*.txt`), not only its `debloat.txt`. Eight folders
-keep a second list beside it - `debloat-keep-cast.txt` on the two Google TV boxes that keep casting,
-`debloat-display-only.txt` on the two Sony sets used as a screen, and `debloat-65u7esg.txt`,
-`debloat-32-inch.txt`, `debloat-extra.txt`, `debloat-75t8c-eu.txt` - and each is a file an owner opens
-and applies with the same two commands (the header of the OPPO one says to apply it on top of the
-folder's own list). The other sweeps over lists in `tests/` already read them (`test_examples.py`,
+The walk reads every list a folder ships (`*/debloat*.txt`), not only its `debloat.txt`. Twenty-six
+folders keep a second list beside it today - `debloat-keep-cast.txt` on the three sets that keep
+casting, `debloat-display-only.txt` on the two Sony sets used as a screen, and names of their own for
+the rest, the unit they are for or what they keep (`debloat-65u7esg.txt`, `debloat-32-inch.txt`,
+`debloat-extra.txt`, `debloat-75t8c-eu.txt`) - and each is a file an owner opens and applies with the
+same two commands (the header of the OPPO one says to apply it on top of the folder's own list).
+The other sweeps over lists in `tests/` already read them (`test_examples.py`,
 `test_list_header_counts.py`, `test_stock_launcher_undo.py`); this one globbed `debloat.txt`, so eight
 headers were held to no rule at all. They name a command today, and the walk now says so.
 
@@ -177,7 +179,7 @@ class TreeTest(unittest.TestCase):
 
     def test_the_sweep_reads_the_commands_it_was_written_for(self):
         # The rule only has teeth if it sees the commands: a header that names check.py the documented
-        # way is what it reads, and the tree has five of those lines today.
+        # way is what it reads, and the tree has seventeen of those lines today.
         seen = ["%s:%d %s" % (path.relative_to(ROOT), number, script)
                 for _, path in lists()
                 for number, _, script in commands(path.read_text(encoding="utf-8"))]
