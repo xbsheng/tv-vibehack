@@ -9,7 +9,9 @@ confirmed the cast-receiver symptom on a TCL BeyondTV2 in the same thread. A sec
 persistence, the remote's keycodes, the mic, and the volume trade with a key helper. A third, a
 [65QM7K (2025)](#a-third-unit-65qm7k-2025-same-build), adds which buttons still work with no helper. A
 fourth, a [65QM7K still on Android 12](#a-fourth-unit-65qm7k-on-android-12-stt2230203001), records what
-`com.tcl.ttvs` holds there and a TCL package that disabling does not stop.
+`com.tcl.ttvs` holds there and a TCL package that disabling does not stop. A later 75QM751G unit, cleaned
+on 7 November 2026 and lived with since, ran a list of its own that differs from that file; its deltas are
+folded into the [QM6K folder's README](../../examples/tcl-qm6k-google-tv/README.md).
 
 ## Identify the firmware, not the retail name
 
