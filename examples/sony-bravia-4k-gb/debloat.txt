@@ -77,6 +77,17 @@
 # HDMI 2 opens in com.sony.dtv.tvx. Home, Input, Action Menu, the app buttons and a held Volume Up (still ramping)
 # checked on the real remote. Same-day checks; not lived with for days yet.
 #
+# Also confirmed 2026-12-19 on a Sony KD-55XE9005 (YouView-era set, product BRAVIA_ATV2_EU, model BRAVIA 4K GB),
+# Android TV 9, same build PTT1.190515.001.S54 672201, on Wi-Fi. Applied with tools/disable.sh; every active
+# line below except com.google.android.youtube.tvmusic and com.google.android.backdrop, plus
+# com.google.android.katniss by choice. Rebooted with the list applied: everything stayed disabled, Home came
+# back on the installed launcher and Wi-Fi reconnected on its own. The stock launcher is not in the list:
+# launcher/build-and-install.sh installs the new launcher and confirms it as Home in one pass, and
+# live_tv_package is com.sony.dtv.tvx. This is a YouView-era set: the broadcaster catch-up apps are not store
+# apps but HbbTV / YouView portals in the firmware, so the YouView lines at the end stay commented and on, and
+# com.sony.dtv.sonyselect (the store and its recommendation tiles) is disabled here - the portals do not go
+# through it. Same-day checks; not lived with for days yet.
+#
 # Apply:   TV_HOST=<tv ip> tools/disable.sh examples/sony-bravia-4k-gb/debloat.txt
 # Undo:    TV_HOST=<tv ip> tools/restore.sh examples/sony-bravia-4k-gb/debloat.txt
 # Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
