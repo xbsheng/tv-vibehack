@@ -105,6 +105,19 @@ steps, which were run by hand afterwards (`WRITE_SECURE_SETTINGS` was not left g
 `-HomeKeyService` install, made while no helper was bound, and the later install with the helper unbound
 first both went through without it. Seen once; not reproduced on purpose.
 
+Until the install script takes the helper out of `enabled_accessibility_services` itself, the safe way to
+reinstall on this set is to unbind it first (the reporter's workaround in
+[#5142](https://github.com/Gathin23/cleanyourtv/issues/5142)):
+
+```text
+settings delete secure enabled_accessibility_services
+settings put secure accessibility_enabled 0
+```
+
+The empty list also unbinds any other accessibility service, such as a voice helper. The script's
+`-HomeKeyService` step enables the helper again after the install, so unbind it again before the next
+reinstall.
+
 ## Closing ADB
 
 The owner revoked the USB debugging authorisations and switched USB debugging off; `tools/adb-closed.py`
