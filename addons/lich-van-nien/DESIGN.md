@@ -77,8 +77,8 @@ screen is readable from the bed and driven only by the D-pad.
   first-listed banner shows until the app runs once. The install step opens the app once with
   `am start` so the receivers and alarm are armed (a never-launched app is in stopped state).
 - Known limit (builder check): the launcher keys saved tile order, dock rank and focus return by
-  component (`Order.compare`, called at `AppAdapter.java:328`; the saved rank it reads is the
-  `component.flattenToShortString()` key at `AppAdapter.java:674`). The alias changes daily, so a
+  component (`Order.compare`, called at `AppAdapter.java:330`; the saved rank it reads is the
+  `component.flattenToShortString()` key at `AppAdapter.java:677`). The alias changes daily, so a
   position set with "Di chuyển" does not stick; the tile relies on the launcher's default placement
   (cards right after the dock apps). If `uniform_tiles` were ever on, banners would not show; the
   current theme does not set it.
